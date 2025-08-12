@@ -1,4 +1,5 @@
 """Module for ee-related functionalities."""
+
 import ee
 import streamlit as st
 from ee import oauth
@@ -26,11 +27,4 @@ def ee_initialize(force_use_service_account: bool = False):
     Returns:
         None
     """
-    if force_use_service_account or is_app_on_streamlit():
-        service_account_keys = st.secrets["ee_keys"]
-        credentials = service_account.Credentials.from_service_account_info(
-            service_account_keys, scopes=oauth.SCOPES
-        )
-        ee.Initialize(credentials)
-    else:
-        ee.Initialize()
+    ee.Initialize()
